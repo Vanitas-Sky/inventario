@@ -9,6 +9,14 @@ function validarNombreProducto(string $nombre): bool
         && mb_strlen($nombre, 'UTF-8') <= 50;
 }
 
+function validarMarcaProducto(string $marca): bool
+{
+    $marca = trim($marca);
+
+    return mb_strlen($marca, 'UTF-8') >= 2
+        && mb_strlen($marca, 'UTF-8') <= 60;
+}
+
 function validarCantidadProducto($cantidad): bool
 {
     if (!is_int($cantidad) && !is_string($cantidad)) {

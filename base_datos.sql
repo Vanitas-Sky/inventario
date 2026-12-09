@@ -25,6 +25,7 @@ DROP TABLE IF EXISTS `productos`;
 CREATE TABLE `productos` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `nombre` varchar(60) NOT NULL,
+  `marca` varchar(60) NOT NULL DEFAULT 'Sin marca',
   `cantidad` int(11) NOT NULL,
   `precio` decimal(10,2) NOT NULL,
   `fecharegistro` timestamp NOT NULL DEFAULT current_timestamp(),
@@ -38,10 +39,10 @@ CREATE TABLE `productos` (
 
 LOCK TABLES `productos` WRITE;
 /*!40000 ALTER TABLE `productos` DISABLE KEYS */;
-INSERT INTO `productos` (`id`, `nombre`, `cantidad`, `precio`, `fecharegistro`) VALUES
-(1,'Refresco',10,25.50,'2026-09-13 04:12:33'),
-(2,'galletas',20,15.00,'2026-09-13 04:12:33'),
-(3,'cereal',5,50.00,'2026-09-13 04:12:33');
+INSERT INTO `productos` (`id`, `nombre`, `marca`, `cantidad`, `precio`, `fecharegistro`) VALUES
+(1,'Refresco','Sin marca',10,25.50,'2026-09-13 04:12:33'),
+(2,'galletas','Sin marca',20,15.00,'2026-09-13 04:12:33'),
+(3,'cereal','Sin marca',5,50.00,'2026-09-13 04:12:33');
 /*!40000 ALTER TABLE `productos` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
