@@ -101,7 +101,7 @@ $estado = $_GET['estado'] ?? '';
 
     <title>INVENTARIO</title>
 
-    <link rel="stylesheet" href="css/estilos.css?v=3">
+    <link rel="stylesheet" href="css/estilos.css?v=4">
 </head>
 
 <body>
