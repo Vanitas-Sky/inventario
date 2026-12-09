@@ -2,6 +2,15 @@
 
 require_once __DIR__ . '/config/conexion.php';
 
+// Agrega Marca automáticamente en bases de datos creadas antes de esta versión.
+$consultaMarca = $conexion->query("SHOW COLUMNS FROM productos LIKE 'marca'");
+if ($consultaMarca->fetchColumn() === false) {
+    $conexion->exec(
+        "ALTER TABLE productos
+         ADD COLUMN marca VARCHAR(60) NOT NULL DEFAULT 'Sin marca' AFTER nombre"
+    );
+}
+
 // Mostrar como máximo 7 productos por página.
 $productosPorPagina = 7;
 
@@ -40,7 +49,7 @@ $desplazamiento = ($paginaActual - 1) * $productosPorPagina;
 
 // Consultar solamente los productos de la página actual.
 $consulta = $conexion->prepare(
-    'SELECT id, nombre, cantidad, precio, fecharegistro 
+    'SELECT id, nombre, marca, cantidad, precio, fecharegistro
      FROM productos ORDER BY id ASC LIMIT :limite OFFSET :desplazamiento'
 );
 
@@ -148,6 +157,12 @@ $estado = $_GET['estado'] ?? '';
                 </div>
             <?php endif; ?>
 
+            <?php if ($estado === 'marca_invalida'): ?>
+                <div class="mensaje error">
+                    La marca debe tener entre 2 y 60 caracteres.
+                </div>
+            <?php endif; ?>
+
             <form action="guardar.php" method="POST">
                 <div class="campo">
                     <label for="nombre">
@@ -163,6 +178,21 @@ $estado = $_GET['estado'] ?? '';
                         pattern="^(?:[^A-Za-záéíóúÁÉÍÓÚñÑ]*[A-Za-záéíóúÁÉÍÓÚñÑ]){3,}.*$"
                         title="Mínimo 3 letras, los símbolos no cuentan"
                         placeholder="Ejemplo: Café"
+                        required>
+                </div>
+
+                <div class="campo">
+                    <label for="marca">
+                        Marca
+                    </label>
+
+                    <input
+                        type="text"
+                        id="marca"
+                        name="marca"
+                        maxlength="60"
+                        minlength="2"
+                        placeholder="Ejemplo: Ceres"
                         required>
                 </div>
 
@@ -217,6 +247,7 @@ $estado = $_GET['estado'] ?? '';
                         <tr>
                             <th scope="col">ID</th>
                             <th scope="col">Producto</th>
+                            <th scope="col">Marca</th>
                             <th scope="col">Cantidad</th>
                             <th scope="col">Precio</th>
                             <th scope="col">Estado</th>
@@ -227,7 +258,7 @@ $estado = $_GET['estado'] ?? '';
                     <tbody>
                         <?php if ($productosEnPagina === 0): ?>
                             <tr>
-                                <td colspan="6" class="sin-registros">
+                                <td colspan="7" class="sin-registros">
                                     No hay productos registrados.
                                 </td>
                             </tr>
@@ -243,6 +274,16 @@ $estado = $_GET['estado'] ?? '';
                                     <?php
                                     echo htmlspecialchars(
                                         (string) $producto['nombre'],
+                                        ENT_QUOTES | ENT_SUBSTITUTE,
+                                        'UTF-8'
+                                    );
+                                    ?>
+                                </td>
+
+                                <td>
+                                    <?php
+                                    echo htmlspecialchars(
+                                        (string) $producto['marca'],
                                         ENT_QUOTES | ENT_SUBSTITUTE,
                                         'UTF-8'
                                     );
