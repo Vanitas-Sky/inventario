@@ -15,6 +15,17 @@ $casos = [
     ["Cantidad valido: 1", "1", true]
 ];
 
+$casosMarca = [
+    ["Marca válida", "Ceres", true],
+    ["Marca válida de 2 caracteres", "LG", true],
+    ["Marca vacía", "", false],
+    ["Marca con solo espacios", "   ", false],
+    ["Marca de un carácter", "A", false],
+    ["Marca de 60 caracteres", str_repeat("M", 60), true],
+    ["Marca de más de 60 caracteres", str_repeat("M", 61), false],
+    ["Marca válida con espacios exteriores", "  Acme  ", true]
+];
+
 // Añade esto debajo de tus casos de cantidad
 $casosPrecio = [
     ["Precio válido normal (250)", "250", true],
@@ -55,6 +66,20 @@ foreach ($casos as [$descripcion, $entrada, $esperado]) {
     }
 }
 
+foreach ($casosMarca as [$descripcion, $entrada, $esperado]) {
+    $obtenido = validarMarcaProducto($entrada);
+
+    if ($obtenido === $esperado) {
+        echo "Prueba correcta: $descripcion\n";
+        $correctas++;
+    } else {
+        echo "Prueba fallida: $descripcion\n";
+        echo "Esperado: " . var_export($esperado, true) . "\n";
+        echo "Obtenido: " . var_export($obtenido, true) . "\n";
+        $fallidas++;
+    }
+}
+
 foreach ($casosPrecio as [$descripcion, $entrada, $esperado]) {
     $obtenido = validarPrecioProducto($entrada);
     if ($obtenido === $esperado) {
@@ -69,7 +94,7 @@ foreach ($casosPrecio as [$descripcion, $entrada, $esperado]) {
 }
 
 echo "\n--- RESUMEN ---\n";
-echo "Total: " . (count($casos) + count($casos1) + count($casosPrecio)) . "\n";
+echo "Total: " . (count($casos) + count($casos1) + count($casosMarca) + count($casosPrecio)) . "\n";
 echo "Correctas:  $correctas\n";
 echo "Fallidas: $fallidas\n";
 
